@@ -60,7 +60,25 @@ db.runCommand(
 )
 
 + Tên lệnh [mapReduce](https://docs.mongodb.com/manual/reference/command/mapReduce/#dbcmd.mapReduce)
-=> Lập bản đồ cho các tập hợp dữ liệu lớn. Trong function map tham khảo đến các document như this biểu thị tài liệu document hiện hành. 
+=> Lập bản đồ cho các tập hợp dữ liệu lớn.  
 
+ví dụ : 
+`
+var mapFunction1 = function() {  emit(this.cust_id, this.price); };
+var reduceFunction1 = function(keyCustId, valuesPrices) {return Array.sum(valuesPrices); };
 
- 
+db.runCommand(
+               {
+                 mapReduce: function() {emit(key,value);},
+                 map: mapFunction1,
+                 reduce: reduceFunction1,
+                 out: { merge: <output-collection> },
+                 query: <query>
+               }
+             )
+`
+=> Đầu tiên, hàm (function) của mapReduce truy vấn Collection, sau đó ánh xạ các Document kết quả để 
+=> Lưu ý : Trong mapFunction tham khảo đến các document như this biểu thị tài liệu document hiện hành. 
+=> Các map function ko lên truy cập vào cơ sở dữ liệu với bất kỳ lý do. 
+=> Các map function không nên có sự tác động phù từ bên ngoài hàm.
+=> Một emit() đơn giản chỉ 
