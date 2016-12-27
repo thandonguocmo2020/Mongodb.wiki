@@ -1,3 +1,5 @@
+# Truy vấn khai thác dữ liệu Operators
+
 ### 1. Query and Projection Operators
 Cung cấp nhiều cách truy vấn để xác định dữ liệu cần lấy trong cơ sở dữ liệu và sửa đổi dữ liệu ra sao để trả về dữ liệu
 ### 2. Update Operators
