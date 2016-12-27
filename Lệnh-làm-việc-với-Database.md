@@ -1,3 +1,5 @@
+
+***
 # Các lệnh làm việc trực tiếp với database mongo 
 
 Để chạy một command sử dụng 
@@ -76,6 +78,10 @@ ví dụ :
                  `query: <query>`
                `}`
              `)`
+
+https://github.com/thandonguocmo2020/Mongodb/wiki/L%E1%BB%87nh-l%C3%A0m-vi%E1%BB%87c-v%E1%BB%9Bi-Database/_edit#
+
+
 
 => Đầu tiên, hàm (function) của mapReduce truy vấn Collection, sau đó ánh xạ các Document kết quả để 
 => Lưu ý : Trong mapFunction tham khảo đến các document như this biểu thị tài liệu document hiện hành. 
