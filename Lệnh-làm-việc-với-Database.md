@@ -15,7 +15,7 @@
 
 ### 1. User Commands - Lệnh thực hiện bởi người sử dụng 
 
-1. Nhóm Aggregation Commands => Các lệnh làm việc với tập dữ liệu collection như thống kê bản ghi hay lọc riêng biệt hoặc nhóm 
+##### 1. Nhóm Aggregation Commands => Các lệnh làm việc với tập dữ liệu collection như thống kê bản ghi hay lọc riêng biệt hoặc nhóm 
 
 + Tên lệnh : [aggregate](https://docs.mongodb.com/manual/reference/command/aggregate/#dbcmd.aggregate) => 
 
@@ -74,7 +74,7 @@ ví dụ :
                  query: <query>
                })
 
-2. Geospatial Commands 
+##### 2. Geospatial Commands 
 
 + Tên lệnh [geoNear](https://docs.mongodb.com/manual/reference/command/geoNear/#examples)
 
@@ -102,7 +102,7 @@ ví dụ :
                 )
 
 
-3. Query and Write Operation Commands 
+##### 3. Query and Write Operation Commands 
 
 + Lệnh : [find](https://docs.mongodb.com/manual/reference/command/find/#examples)
 => Lấy ra các document có trong collection
@@ -178,7 +178,7 @@ ví dụ :
 
 ### Database Operations¶ => Lệnh thực hiện với database
 
-1. Authentication Commands => Thực hiện việc xác thực với databse từ Command
+#####1. Authentication Commands => Thực hiện việc xác thực với databse từ Command
 
 + Lệnh : [logout](https://docs.mongodb.com/manual/reference/command/logout/#dbcmd.logout)
 => Kết thúc việc kết nối giao diện database hiện thời 
@@ -218,10 +218,14 @@ ví dụ :
                 key: "<passwordhash>"
             })
 
-+ Lệnh : [getnonce]()
++ Lệnh : [getnonce](https://docs.mongodb.com/manual/reference/command/getnonce/#dbcmd.getnonce)
 => Đây là một lệnh nội bộ  trong command tạo ra một mật khẩu cho một lần xác thực 
 
+xem ví dụ trong này : cái này hơi khó hiểu 👍  [ví dụ ](https://github.com/mongodb/specifications/blob/master/source/auth/auth.rst)
 
++ Lệnh : [authSchemaUpgrade](https://docs.mongodb.com/manual/reference/command/)
+=> hỗ trợ nâng cấp hệ thống 
 
+##### 2. User Management Commands 
 
 http://api.mongodb.com/internal/current/commands.html
