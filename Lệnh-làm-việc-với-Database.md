@@ -92,14 +92,15 @@ ví dụ :
 + Tên lệnh [geoSearch](https://docs.mongodb.com/manual/reference/command/geoSearch/#examples)
 => Các geoSearch tăng cường tìm kiếm bằng cách tạo ra nơi chứa của object "buckets" kết quả tiêu chuẩn.
 
-db.runCommand(
-   {
-      geoSearch: "places",
-      near: [ -73.9667, 40.78 ],
-      search : { type : "restaurant" },
-      readConcern: { level: "majority" }
-    }
-)
+                db.runCommand(
+                    {
+                        geoSearch: "places",
+                        near: [ -73.9667, 40.78 ],
+                        search : { type : "restaurant" },
+                        readConcern: { level: "majority" }
+                    }
+                )
+
 
 3. Query and Write Operation Commands 
 
@@ -177,7 +178,11 @@ db.runCommand(
 
 ### Database Operations¶ => Lệnh thực hiện với database
 
-1. Authentication Commands
+1. Authentication Commands => Thực hiện việc xác thực với databse từ Command
+
++ Lệnh : [logout](https://docs.mongodb.com/manual/reference/command/logout/#dbcmd.logout)
+=> Kết thúc việc kết nối giao diện database hiện thời 
+
 
 
 
