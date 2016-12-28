@@ -472,6 +472,26 @@ ví dụ 👍
                     }
                 )   
 
++ Lệnh : [invalidateUserCache](https://docs.mongodb.com/manual/reference/command/invalidateUserCache/#definition)
+
+=> Xóa bỏ bộ nhớ cache của người dùng và vai trò người dùng 
+
+              db.runCommand( { invalidateUserCache: 1 } )
+
+
+#### Replication Commands
+
+=> Nhân bản cơ sở dữ liệu để lưu trữ ở nơi khác đề phòng trường hợp bất trắc
+
++ Lệnh : [replSetFreeze]()
+
+=> Ngăn cản một bản sao tìm kiếm 
+
+
+
+
+
+
 
 
 http://api.mongodb.com/internal/current/commands.html
