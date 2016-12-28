@@ -74,3 +74,111 @@ ví dụ :
                  query: <query>
                })
 
+2. Geospatial Commands 
+
++ Tên lệnh [geoNear](https://docs.mongodb.com/manual/reference/command/geoNear/#examples)
+
+=> Thực hiện tìm kiếm dựa vào dữ liệu liên quan đến địa lý như tọa độ của một document.
+                db.runCommand(
+                    {
+                        geoNear: "places",
+                        near: { type: "Point", coordinates: [ -73.9667, 40.78 ] },
+                        spherical: true,
+                        query: { category: "public" },
+                        readConcern: { level: "majority" }
+                    }
+                )
+
++ Tên lệnh [geoSearch](https://docs.mongodb.com/manual/reference/command/geoSearch/#examples)
+=> Các geoSearch tăng cường tìm kiếm bằng cách tạo ra nơi chứa của object "buckets" kết quả tiêu chuẩn.
+
+db.runCommand(
+   {
+      geoSearch: "places",
+      near: [ -73.9667, 40.78 ],
+      search : { type : "restaurant" },
+      readConcern: { level: "majority" }
+    }
+)
+
+3. Query and Write Operation Commands 
+
++ Lệnh : [find](https://docs.mongodb.com/manual/reference/command/find/#examples)
+=> Lấy ra các document có trong collection
+
+                    db.runCommand(
+                        {
+                            find: "restaurants",
+                            filter: { rating: { $gte: 9 }, cuisine: "italian" },
+                            projection: { name: 1, rating: 1, address: 1 },
+                            sort: { name: 1 },
+                            limit: 5
+                        }
+                    )
+
+=> find == tìm kiếm trong collection lọc các rating lớn hơn hoặc bằng 9 và có cuisien bằng italian => sau đó lấy ra cột name: và rating: address sắp xếp theo name và lấy ra 5 bản ghi.
+
++ Lệnh : [insert](https://docs.mongodb.com/manual/reference/command/insert/#examples)
+
+=> Thêm mới một document vào collection 
+
+                db.runCommand(
+                    {
+                        insert: "users",
+                        documents: [
+                            { _id: 2, user: "ijk123", status: "A" },
+                            { _id: 3, user: "xyz123", status: "P" },
+                            { _id: 4, user: "mop123", status: "P" }
+                        ],
+                        ordered: false,
+                        writeConcern: { w: "majority", wtimeout: 5000 }
+                    }
+                )
+
++ Lệnh [update](https://docs.mongodb.com/manual/reference/command/update/#examples)
+
+=> Lệnh cho phép cập nhập những bản ghi có document phù hợp.
+
+                db.runCommand(
+                    {
+                        update: "users",
+                        updates: [
+                            {
+                                q: { user: "abc123" }, u: { $set: { status: "A" }, $inc: { points: 1 } }
+                            }
+                        ],
+                        ordered: false,
+                        writeConcern: { w: "majority", wtimeout: 5000 }
+                    }
+                )
+
++ Lệnh [Delete](https://docs.mongodb.com/manual/reference/command/delete/#examples)
+=> lệnh xóa một bản ghi document phù hợp trong collection
+
+                db.runCommand(
+                    {
+                        delete: "orders",
+                        deletes: [ { q: { status: "D" }, limit: 1 } ]
+                    }
+                )
+
++ Lệnh [findAndModify](https://docs.mongodb.com/manual/reference/command/findAndModify/#examples)
+=> Trả về và sửa đổi một document duy nhất
+
+                db.runCommand(
+                    {
+                        findAndModify: "people",
+                        query: { name: "Tom", state: "active", rating: { $gt: 10 } },
+                        sort: { rating: 1 },
+                        update: { $inc: { score: 1 } }
+                    }
+                )
+
+
+### Database Operations¶ => Lệnh thực hiện với database
+
+1. Authentication Commands
+
+
+
+
