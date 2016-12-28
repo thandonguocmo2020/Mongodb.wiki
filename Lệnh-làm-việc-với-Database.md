@@ -226,6 +226,252 @@ xem ví dụ trong này : cái này hơi khó hiểu 👍  [ví dụ ](https://g
 + Lệnh : [authSchemaUpgrade](https://docs.mongodb.com/manual/reference/command/)
 => hỗ trợ nâng cấp hệ thống 
 
-##### 2. User Management Commands 
+##### 2. User Management Commands => Quản lý người sử dụng từ commands 
+
+
+
++ Lệnh : [createUser](https://docs.mongodb.com/manual/reference/command/createUser/#external-credentials)
+=> Tạo một người dùng mới 
+
+ví dụ 👍 
+
+
+                db.getSiblingDB("products").runCommand( { createUser: "accountAdmin01",
+                    pwd: "cleartext password",
+                    customData: { employeeId: 12345 },
+                    roles: [
+                        { role: "clusterAdmin", db: "admin" },
+                        { role: "readAnyDatabase", db: "admin" },
+                        "readWrite"
+                    ],
+                    writeConcern: { w: "majority" , wtimeout: 5000 }
+                } )
+
+
+
++ Lệnh : [updateUser](https://docs.mongodb.com/manual/reference/command/updateUser/#example)
+
+=> Cập nhập dữ liệu người dùng databse mongo
+
+                use products
+                db.runCommand( { updateUser : "appClient01",
+                    customData : { employeeId : "0x3039" },
+                    roles : [
+                        { role : "read", db : "assets"  }
+                    ]
+                } )
+
++ Lệnh : [dropUser](https://docs.mongodb.com/manual/reference/command/dropUser/#example)
+
+=> Xóa một người dùng 
+
+                use products
+                db.runCommand( {
+                    dropUser: "reportUser1",
+                    writeConcern: { w: "majority", wtimeout: 5000 }
+                } )
+
++ Lệnh : [dropAllUsersFromDatabase](https://docs.mongodb.com/manual/reference/command/dropAllUsersFromDatabase/#example) 
+
+=> Xóa tất cả người sử dụng trong database
+
+                use products
+                db.runCommand( { dropAllUsersFromDatabase: 1, writeConcern: { w: "majority" } } )
+
+
++ Lệnh : [grantRolesToUser](https://docs.mongodb.com/manual/reference/command/grantRolesToUser/#example)
+
+=> Gán vai trò cho một người sử dụng 
+
+                use products
+                db.runCommand( { grantRolesToUser: "accountUser01",
+                    roles: [
+                        { role: "read", db: "stock"},
+                        "readWrite"
+                    ],
+                    writeConcern: { w: "majority" , wtimeout: 2000 }
+                } )
+
++ Lệnh : [revokeRolesFromUser](https://docs.mongodb.com/manual/reference/command/revokeRolesFromUser/#example)
+
+=> Lệnh xóa bỏ một vai trò của người sử dụng 
+
+                use products
+                db.runCommand( { revokeRolesFromUser: "accountUser01",
+                    roles: [
+                        { role: "read", db: "stock" },
+                        "readWrite"
+                    ],
+                    writeConcern: { w: "majority" }
+                } )
+
++ Lệnh :  [usersInfo](https://docs.mongodb.com/manual/reference/command/usersInfo/#examples)
+
+=> Lệnh thông tin về một người dùng được xác định 
+
+                db.runCommand(
+                    {
+                        usersInfo:  { user: "Kari", db: "home" },
+                        showPrivileges: true
+                    }
+                )
+
+
+#### Role Management Commands => Quản lý vai trò người sử dụng
+
++ Lệnh : [createRole](https://docs.mongodb.com/manual/reference/command/createRole/#example)
+
+=> Tạo mới một vai tên vai trò 
+
+                use admin
+                db.runCommand({ createRole: "myClusterwideAdmin",
+                    privileges: [
+                        { resource: { cluster: true }, actions: [ "addShard" ] },
+                        { resource: { db: "config", collection: "" }, actions: [ "find", "update", "insert", "remove" ] },
+                        { resource: { db: "users", collection: "usersCollection" }, actions: [ "update", "insert", "remove" ] },
+                        { resource: { db: "", collection: "" }, actions: [ "find" ] }
+                    ],
+                    roles: [
+                        { role: "read", db: "admin" }
+                    ],
+                    writeConcern: { w: "majority" , wtimeout: 5000 }
+                })
+
++ Lệnh : [updateRole](https://docs.mongodb.com/manual/reference/command/updateRole/#example)
+
+=> Cập nhập vai trò người dùng được định nghĩa
+
+                use admin
+                db.runCommand(
+                    {
+                        updateRole: "myClusterwideAdmin",
+                        privileges:
+                            [
+                                {
+                                    resource: { db: "", collection: "" },
+                                    actions: [ "find" , "update", "insert", "remove" ]
+                                }
+                            ],
+                        roles:
+                            [
+                                { role: "dbAdminAnyDatabase", db: "admin" }
+                            ],
+                        writeConcern: { w: "majority" }
+                    }
+                )
+
++ Lệnh : [dropRole](https://docs.mongodb.com/manual/reference/command/dropRole/#example)
+
+=> Lệnh xóa một vai trò người dùng
+
+                use products
+                db.runCommand(
+                    {
+                        dropRole: "readPrices",
+                        writeConcern: { w: "majority" }
+                    }
+                )
+
++ Lệnh : [dropAllRolesFromDatabase]()
+
+=> XÓa tất cả vai trò của người dùng được định nghĩa từ 1 db
+
+                use products
+                db.runCommand(
+                    {
+                        dropAllRolesFromDatabase: 1,
+                        writeConcern: { w: "majority" }
+                    }
+                )
+
++ Lệnh : [grantPrivilegesToRole](https://docs.mongodb.com/manual/reference/command/grantPrivilegesToRole/#example)
+
+=> Gán quyền cho một vai trò được định nghĩa 
+
+                use products
+                db.runCommand(
+                    {
+                        grantPrivilegesToRole: "service",
+                        privileges: [
+                            {
+                                resource: { db: "products", collection: "" }, actions: [ "find" ]
+                            },
+                            {
+                                resource: { db: "products", collection: "system.js" }, actions: [ "find" ]
+                            }
+                        ],
+                        writeConcern: { w: "majority" , wtimeout: 5000 }
+                    }
+                )
+
+
++ Lệnh : [revokePrivilegesFromRole ](https://docs.mongodb.com/manual/reference/command/revokePrivilegesFromRole/#example)
+
+=> Xóa một quyền của một vai trò người dùng được định nghĩa 
+
+                use products
+                db.runCommand(
+                    {
+                        revokePrivilegesFromRole: "associate",
+                        privileges:
+                            [
+                                {
+                                    resource: { db: "products", collection: "" },
+                                    actions: [ "createCollection", "createIndex", "find" ]
+                                },
+                                {
+                                    resource: { db: "products", collection: "orders" },
+                                    actions: [ "insert" ]
+                                }
+                            ],
+                        writeConcern: { w: "majority" }
+                    }
+                )
+
+
++ Lệnh : [grantRolesToRole](https://docs.mongodb.com/manual/reference/command/grantRolesToRole/#example)
+
+=> Gán nhiều vai trò tới 1 vai trò người dùng
+
+                use products
+                db.runCommand(
+                    { grantRolesToRole: "productsReaderWriter",
+                        roles: [
+                            "productsReader"
+                        ],
+                        writeConcern: { w: "majority" , wtimeout: 5000 }
+                    }
+                )
+                
+
++ Lệnh : [revokeRolesFromRole]()
+
+=> Lệnh xóa bỏ nhiều vai trò từ một vai trò 
+
+
+                use emea
+                db.runCommand( { revokeRolesFromRole: "purchaseAgents",
+                    roles: [
+                        "writeOrdersCollection",
+                        "readOrdersCollection"
+                    ],
+                    writeConcern: { w: "majority" , wtimeout: 5000 }
+                } )
+
+
++ Lệnh : [rolesInfo](https://docs.mongodb.com/manual/reference/command/rolesInfo/#examples)
+
+=> Lệnh trả về thông tin của một vai trò hoặc nhiều vai trò
+
+                db.runCommand(
+                    {
+                        rolesInfo: [
+                            { role: "associate", db: "products" },
+                            { role: "manager", db: "resources" }
+                        ]
+                    }
+                )   
+
+
 
 http://api.mongodb.com/internal/current/commands.html
