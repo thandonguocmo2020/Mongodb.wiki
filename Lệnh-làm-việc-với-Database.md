@@ -183,7 +183,45 @@ ví dụ :
 + Lệnh : [logout](https://docs.mongodb.com/manual/reference/command/logout/#dbcmd.logout)
 => Kết thúc việc kết nối giao diện database hiện thời 
 
+              db.runCommand({logout:1})
+
++ Lệnh : [authenticate](https://docs.mongodb.com/manual/reference/command/authenticate/#dbcmd.authenticate)
+=> Bắt đầu bằng 1 phiên xác thực 
+
+             db.auth( "username", "password" )
+
++ Lệnh : [copydb](https://docs.mongodb.com/manual/reference/command/copydb/)
+=> Sao chép một databse từ serve khác tới serve này 👍 
+           
+                use admin
+                db.runCommand({
+                    copydb: 1,
+                    fromdb: "test",
+                    todb: "records",
+                    fromhost: "example.net",
+                    username: "reportingAdmin",
+                    nonce: "<nonce>",
+                    key: "<passwordhash>"
+                })
+
++ Lệnh : [copydbgetnonce]
+=> 	Đây là một lệnh nội bộ trong command để tạo ra một mật khẩu một lần để sử dụng với các copydb lệnh
+                     use admin
+            db.runCommand({
+                copydb: 1,
+                fromdb: "test",
+                todb: "records",
+                copydbgetnonce:1,
+                fromhost: "example.net",
+                username: "reportingAdmin",
+                nonce: "<nonce>",
+                key: "<passwordhash>"
+            })
+
++ Lệnh : [getnonce]()
+=> Đây là một lệnh nội bộ  trong command tạo ra một mật khẩu cho một lần xác thực 
 
 
 
 
+http://api.mongodb.com/internal/current/commands.html
